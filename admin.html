@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Update WhatsApp Number</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h1>Update WhatsApp Number</h1>
+    <input type="text" id="newNumber" placeholder="Enter new number">
+    <button onclick="updateNumber()">Save</button>
+    <p id="status"></p>
+
+    <script>
+        function updateNumber() {
+            const number = document.getElementById('newNumber').value.trim();
+            if (!number) {
+                document.getElementById('status').textContent = "Please enter a number!";
+                return;
+            }
+
+            fetch('/update-number', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ whatsappNumber: number })
+            })
+            .then(res => res.text())
+            .then(msg => document.getElementById('status').textContent = msg)
+            .catch(err => document.getElementById('status').textContent = "Error updating number!");
+        }
+    </script>
+</body>
+</html>
